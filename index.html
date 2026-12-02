@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Computer Portfolio | Inthira Thammachat</title>
+
+<style>
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #49445f;
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #f0eaff,
+        #eaf7ff
+    );
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+nav {
+    background: rgba(255,255,255,0.9);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: #967dc7;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #77718e;
+    margin-left: 15px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a48bd8;
+}
+
+/* HERO */
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 0;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h4 {
+    color: #a28bd0;
+    letter-spacing: 2px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    color: #8d78c1;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero-text h3 {
+    color: #77718e;
+}
+
+.hero-text p {
+    margin: 20px 0;
+    color: #77718e;
+}
+
+/* PROFILE IMAGE */
+.profile {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(
+        135deg,
+        #f5c9d8,
+        #d9cdf7,
+        #cceafa
+    );
+    box-shadow: 0 10px 30px rgba(150,125,190,0.25);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    background: #a28bd0;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #8972bd;
+    transform: translateY(-3px);
+}
+
+/* SECTION */
+section {
+    padding: 45px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #907bc3;
+    font-size: 30px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.88);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(120,100,150,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    color: #907bc3;
+    margin-bottom: 10px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* SKILLS */
+.skill {
+    display: inline-block;
+    background: #eee7fb;
+    color: #76649f;
+    padding: 8px 14px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+}
+
+.skill:nth-child(2n) {
+    background: #ffe9f0;
+    color: #a66d85;
+}
+
+.skill:nth-child(3n) {
+    background: #e4f4fc;
+    color: #62869d;
+}
+
+/* PROJECTS */
+.project {
+    border-left: 5px solid #d8c9f4;
+}
+
+.project ul {
+    padding-left: 22px;
+    color: #77718e;
+}
+
+.project li {
+    margin-bottom: 5px;
+}
+
+/* GITHUB */
+.github-card {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #eee5fa,
+        #e4f3fc
+    );
+    border-radius: 25px;
+    padding: 40px 25px;
+    box-shadow: 0 5px 20px rgba(120,100,150,0.08);
+    transition: 0.3s;
+}
+
+.github-card:hover {
+    transform: translateY(-4px);
+}
+
+.github-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.github-card h3 {
+    color: #907bc3;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.github-card p {
+    color: #77718e;
+    margin-bottom: 10px;
+}
+
+.github-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #76649f;
+}
+
+.github-btn {
+    display: inline-block;
+    background: #8d78c1;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.github-btn:hover {
+    background: #705ba7;
+    transform: translateY(-3px);
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    background: linear-gradient(
+        120deg,
+        #eee5fa,
+        #e4f3fc
+    );
+    border-radius: 25px;
+    padding: 40px;
+}
+
+.contact p {
+    margin: 8px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9992aa;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .nav-content {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="container nav-content">
+
+    <div class="logo">
+        Computer. PORTFOLIO
+    </div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+</div>
+</nav>
+
+
+<!-- HERO / PROFILE -->
+<header class="container hero">
+
+    <div class="hero-text">
+
+        <h4>HELLO! WELCOME TO MY PORTFOLIO</h4>
+
+        <h1>
+            INTHIRA<br>
+            THAMMACHAT
+        </h1>
+
+        <h3>
+            Computer Science Student | Data Science
+        </h3>
+
+        <p>
+            Third-year Computer Science student specializing
+            in Data Science at Udon Thani Rajabhat University.
+            Interested in Data Analysis, Machine Learning
+            and Artificial Intelligence.
+        </p>
+
+        <a href="#contact" class="btn">
+            Contact Me
+        </a>
+
+    </div>
+
+    <!-- PROFILE IMAGE -->
+    <div class="profile">
+        <img src="images/profile.jpg"
+             alt="Inthira Profile">
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="card">
+        <p>
+            A motivated learner with intermediate-level knowledge
+            and practical experience in Python programming,
+            data analysis, data preprocessing, and machine learning.
+
+            Interested in applying technology and data-driven
+            approaches to solve real-world problems.
+
+            Possess analytical thinking, problem-solving skills,
+            and a willingness to keep learning.
+        </p>
+    </div>
+
+</div>
+</section>
+
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container">
+
+    <h2 class="section-title">Education</h2>
+
+    <div class="card">
+
+        <h3>Udon Thani Rajabhat University</h3>
+
+        <p>Bachelor's Degree in Computer Science</p>
+        <p>Specialization: Data Science</p>
+        <p>Third Year</p>
+        <p><b>GPA: 2.98</b></p>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- TECHNICAL SKILLS -->
+<section id="skills">
+<div class="container">
+
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Programming Languages</h3>
+
+            <span class="skill">Python - Intermediate</span>
+            <span class="skill">HTML - Basic</span>
+            <span class="skill">CSS - Basic</span>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Data Science & Data Analysis</h3>
+
+            <span class="skill">Data Cleaning - Intermediate</span>
+            <span class="skill">Data Preprocessing - Intermediate</span>
+            <span class="skill">Data Analysis - Intermediate</span>
+            <span class="skill">Data Normalization - Intermediate</span>
+            <span class="skill">Data Visualization - Basic–Intermediate</span>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Machine Learning</h3>
+
+            <span class="skill">K-Means Clustering - Intermediate</span>
+            <span class="skill">KNN - Intermediate</span>
+            <span class="skill">Decision Tree - Intermediate</span>
+            <span class="skill">Naive Bayes - Intermediate</span>
+            <span class="skill">SVM - Basic–Intermediate</span>
+            <span class="skill">ANN - Basic–Intermediate</span>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Tools & Technologies</h3>
+
+            <span class="skill">Google Colab</span>
+            <span class="skill">Jupyter Notebook</span>
+            <span class="skill">Streamlit - Basic–Intermediate</span>
+            <span class="skill">CSV Processing</span>
+            <span class="skill">Elbow Method</span>
+            <span class="skill">Silhouette Score</span>
+            <span class="skill">Model Evaluation</span>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- ACADEMIC PROJECTS -->
+<section id="projects">
+<div class="container">
+
+    <h2 class="section-title">Academic Projects</h2>
+
+
+    <div class="card project">
+
+        <h3>01. Customer Behavior Clustering</h3>
+
+        <p>
+            Customer segmentation using unsupervised learning.
+        </p>
+
+        <ul>
+            <li>Applied K-Means Clustering to group customers based on behavioral patterns.</li>
+            <li>Used data analysis techniques to identify customer segments.</li>
+            <li>Evaluated results using the Elbow Method and Silhouette Score.</li>
+        </ul>
+
+    </div>
+
+
+    <div class="card project">
+
+        <h3>02. Crop Soil Prediction</h3>
+
+        <p>
+            Machine learning for agricultural decision support.
+        </p>
+
+        <ul>
+            <li>Developed a model to predict suitable soil types for crop cultivation.</li>
+            <li>Applied K-Nearest Neighbors (KNN).</li>
+            <li>Performed data preprocessing and model evaluation.</li>
+        </ul>
+
+    </div>
+
+
+    <div class="card project">
+
+        <h3>03. Car Price Classification</h3>
+
+        <p>
+            Exploring machine learning approaches to car price data.
+        </p>
+
+        <ul>
+            <li>Experimented with classification techniques for car price prediction.</li>
+            <li>Applied Artificial Neural Networks (ANN) and other machine learning models.</li>
+            <li>Compared model performance.</li>
+        </ul>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- SOFT SKILLS -->
+<section>
+<div class="container">
+
+    <h2 class="section-title">Soft Skills</h2>
+
+    <div class="card" style="text-align:center">
+
+        <span class="skill">Analytical Thinking</span>
+        <span class="skill">Problem Solving</span>
+        <span class="skill">Teamwork and Collaboration</span>
+        <span class="skill">Communication</span>
+        <span class="skill">Time Management</span>
+        <span class="skill">Self-Learning</span>
+        <span class="skill">Adaptability</span>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- AREAS OF INTEREST -->
+<section>
+<div class="container">
+
+    <h2 class="section-title">Areas of Interest</h2>
+
+    <div class="card" style="text-align:center">
+
+        <span class="skill">Data Science</span>
+        <span class="skill">Artificial Intelligence</span>
+        <span class="skill">Machine Learning</span>
+        <span class="skill">Data Analytics</span>
+        <span class="skill">Data Mining</span>
+        <span class="skill">Technology and Innovation</span>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- LANGUAGES -->
+<section>
+<div class="container">
+
+    <h2 class="section-title">Languages</h2>
+
+    <div class="card">
+
+        <p>Thai - Native</p>
+        <p>English - Basic</p>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- GITHUB -->
+<section id="github">
+<div class="container">
+
+    <h2 class="section-title">GitHub</h2>
+
+    <div class="github-card">
+
+        <div class="github-icon">💻</div>
+
+        <h3>My GitHub Profile</h3>
+
+        <p>
+            Explore my programming projects,
+            coding practices and development works.
+        </p>
+
+        <div class="github-name">
+            Inthira4548
+        </div>
+
+        <a
+            href="https://github.com/Inthira4548"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="github-btn">
+
+            Visit My GitHub ↗
+
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+    <div class="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p>📍 Udon Thani, Thailand</p>
+        <p>📞 063-239-2084</p>
+        <p>✉️ kineqwasg@gmail.com</p>
+
+        <a href="mailto:kineqwasg@gmail.com" class="btn">
+            Send Email
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    © 2026 INTHIRA THAMMACHAT
+    | COMPUTER PORTFOLIO
+
+</footer>
+
+</body>
+</html>
